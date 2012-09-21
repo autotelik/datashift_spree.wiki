@@ -6,7 +6,7 @@ To Use :
 
 Add to bundle :
 
-    ``` gem 'datashift_spree' ```
+    gem 'datashift_spree'
 
 Create or edit a thor file in your Rails project and add following to your ```.thor``` file
 
