@@ -15,23 +15,12 @@ Create or edit a thor file in your Rails project and add following to your ```.t
     DataShift::SpreeHelper::load_commands
 ```
 
-
 The Spree Products and Images specific loaders aim to simplify mapping your suppliers data into Spree.
 All associations on Product are supported, and multiple associations can be specified in multiple columns or through a DSL, [[embedded syntax|spree embedded syntax]] (delimiters) within a single column. Values can be supplied on a per product basis, for optional values, such as Product Properties. 
 
-Add to bundle :
-    
-    gem 'datashift_spree'
-
-To bring in the tasks :
-
-```ruby
-    require 'datashift_spree_helper'
-    DataShift::SpreeHelper::load_commands
-```
 ## Creating loader data - Excel or CSV
     
-A large number of example Spreadsheets with headers and comments, can be found in the spec/fixtures directory -   including .xls and csv versions for simple Products or complex Products with multiple/nested Taxons, Variants, Properties etc 
+A large number of example Spreadsheets with headers and comments, can be found in the **spec/fixtures** directory -   including .xls and csv versions for simple Products or complex Products with multiple/nested Taxons, Variants, Properties etc 
 
 Excel versions contain column headings with **Comments ** with full descriptions and instructions on supported syntax for each column. Exactly the same syntax is supported in CSV versions.
 
