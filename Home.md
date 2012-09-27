@@ -1,6 +1,6 @@
 Welcome to the Datashift Spree wiki
 
-See the [datashift parent] (https://github.com/autotelik/datashift/wiki/Spree-facilities) project wiki for full details. This is an extension to datashift providng Spree specific extensions and support
+See the [datashift parent] (https://github.com/autotelik/datashift/wiki/Spree-facilities) project wiki for full details. This is an extension to datashift providing Spree specific extensions and support
 
 To Use :
 
