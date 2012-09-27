@@ -14,3 +14,102 @@ Create or edit a thor file in your Rails project and add following to your ```.t
     require 'datashift_spree_helper'
     DataShift::SpreeHelper::load_commands
 ```
+
+
+The Spree Products and Images specific loaders aim to simplify mapping your suppliers data into Spree.
+All associations on Product are supported, and multiple associations can be specified in multiple columns or through a DSL, [[embedded syntax|spree embedded syntax]] (delimiters) within a single column. Values can be supplied on a per product basis, for optional values, such as Product Properties. 
+
+Add to bundle :
+    
+    gem 'datashift_spree'
+
+To bring in the tasks :
+
+```ruby
+    require 'datashift_spree_helper'
+    DataShift::SpreeHelper::load_commands
+```
+## Creating loader data - Excel or CSV
+    
+A large number of example Spreadsheets with headers and comments, can be found in the spec/fixtures directory -   including .xls and csv versions for simple Products or complex Products with multiple/nested Taxons, Variants, Properties etc 
+
+Excel versions contain column headings with **Comments ** with full descriptions and instructions on supported syntax for each column. Exactly the same syntax is supported in CSV versions.
+
+To generate a new Product template simply use appropriate generation task :
+
+```ruby 
+bundle exec thor datashift:generate:excel -m Spree::Product -r spree_product_template.xls 
+```
+And with all Associations: 
+
+```ruby 
+bundle exec thor datashift:generate:excel -m Spree::Product -r spree_product_template.xls -a 
+```
+
+CSV version also available through ``` datashift:generate:csv ```
+
+###  Command Line Tasks
+
+Task provided to clear out the example Products and associated data, from bootstrap or spree_sample:load
+```ruby 
+bundle exec thor list datashift:spree 
+```
+
+### datashift:spree:products
+
+```ruby
+Usage:
+    thor datashift:spree:products -i, --input=INPUT
+
+    Options:
+      -i, --input=INPUT              # The import file (.xls or .csv)
+      -v, [--verbose]                # Verbose logging
+      -c, [--config=CONFIG]          # Configuration file containg defaults or over rides in YAML
+      -s, [--sku-prefix=SKU_PREFIX]  # Prefix to add to each SKU in import file
+
+    Populate Spree Product/Variant data from .xls (Excel) or CSV file
+```
+Example of loading a file, every SKU will be prepended with ABC_
+
+    bundle exec thor datashift:spree:products -i db/datashift/MegamanFozz20111115_load.csv -s ABC_
+
+Use ',' as Field delimter and " as Text delimiter
+
+### datashift:spree:images
+```ruby
+Usage:
+  thor datashift:spree:images -i, --input=INPUT
+
+Options:
+  -i, --input=INPUT                              # The import file (.xls or .csv)
+  -f, [--process-when-no-assoc]                  # Process image even if no Product found - force loading
+  -s, [--sku=SKU]                                # Lookup Product based on image name starting with sku
+  -p, [--sku-prefix=SKU_PREFIX]                  # Prefix to add to each SKU in import file
+  -d, [--dummy]                                  # Dummy run, do not actually save Image or Product
+  -v, [--verbose]                                # Verbose logging
+  -c, [--config=CONFIG]                          # Configuration file for Image Loader in YAML
+      [--split-file-name-on=SPLIT_FILE_NAME_ON]  # delimiter to progressivley split filename for Prod lookup
+                                                 # Default: _
+      [--case-sensitive]                         # Use case sensitive where clause to find Product
+      [--use-like]                               # Use LIKE 'string%' instead of = 'string' in where clauses
+```
+
+Example :
+
+    bundle exec thor  datashift:spree:images -i db/datashift/Megaman/imagebank -s -p ABC_ -d
+
+
+### datashift:spree:attach_images
+
+```ruby
+
+Usage:
+  thor datashift:spree:attach_images -i, --input=INPUT
+
+Options:
+  -i, --input=INPUT  # The 2 column import file (.xls or .csv)
+
+Populate Products with images from Excel/CSV
+Provide column SKU or Name
+Provide column 'attachment' containing full path to image
+```
