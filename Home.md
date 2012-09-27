@@ -11,8 +11,8 @@ Add to bundle :
 Create or edit a thor file in your Rails project and add following to your ```.thor``` file
 
 ```ruby
-    require 'datashift_spree'
-    DataShift::SpreeHelper::load_commands
+require 'datashift_spree'
+DataShift::SpreeHelper::load_commands
 ```
 
 The Spree Products and Images specific loaders aim to simplify mapping your suppliers data into Spree.
