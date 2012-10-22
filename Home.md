@@ -25,11 +25,11 @@ Collections of useful data, such as Shipping Zones, can be found in the spree_da
 
 Please feel free to contribute. Send a pull request.
 
-You can genrtate blank templates for any model via 
+You can generate blank templates for any model (with db specific columsn removed)  via 
 
-    bundle exec thor datashift:generate:excel -m <model> -r <file>.xls 
+    bundle exec thor datashift:generate:excel -m <model> -r <file>.xls  --remove-rails
 e.g.
-    bundle exec thor datashift:generate:excel -m Spree::Zone -r spree_zone_template.xls 
+    bundle exec thor datashift:generate:excel -m Spree::Zone -r spree_zone_template.xls  --remove-rails
 
 ## Creating loader data - Excel or CSV
     
@@ -40,12 +40,12 @@ Excel versions contain column headings with **Comments ** with full descriptions
 To generate a new Product template simply use appropriate generation task :
 
 ```ruby 
-bundle exec thor datashift:generate:excel -m Spree::Product -r spree_product_template.xls 
+bundle exec thor datashift:generate:excel -m Spree::Product -r spree_product_template.xls  --remove-rails
 ```
 And with all Associations: 
 
 ```ruby 
-bundle exec thor datashift:generate:excel -m Spree::Product -r spree_product_template.xls -a 
+bundle exec thor datashift:generate:excel -m Spree::Product -r spree_product_template.xls -a  --remove-rails
 ```
 
 CSV version also available through ``` datashift:generate:csv ```
