@@ -19,9 +19,21 @@ DataShift::SpreeHelper::load_commands
 The Spree Products and Images specific loaders aim to simplify mapping your suppliers data into Spree.
 All associations on Product are supported, and multiple associations can be specified in multiple columns or through a DSL, [[embedded syntax|spree embedded syntax]] (delimiters) within a single column. Values can be supplied on a per product basis, for optional values, such as Product Properties. 
 
+## Pre built spreadsheets
+
+Collections of useful data, such as Shipping Zones, can be found in the spree_databank folder.
+
+Please feel free to contribute. Send a pull request.
+
+You can genrtate blank templates for any model via 
+
+    bundle exec thor datashift:generate:excel -m <model> -r <file>.xls 
+e.g.
+    bundle exec thor datashift:generate:excel -m Spree::Zone -r spree_zone_template.xls 
+
 ## Creating loader data - Excel or CSV
     
-A large number of example Spreadsheets with headers and comments, can be found in the **spec/fixtures** directory -   including .xls and csv versions for simple Products or complex Products with multiple/nested Taxons, Variants, Properties etc 
+A large number of example Spreadsheets with headers and comments, can be found in the **spec/fixtures** directory - including .xls and csv versions for simple Products or complex Products with multiple/nested Taxons, Variants, Properties etc 
 
 Excel versions contain column headings with **Comments ** with full descriptions and instructions on supported syntax for each column. Exactly the same syntax is supported in CSV versions.
 
