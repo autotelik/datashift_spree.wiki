@@ -26,18 +26,6 @@ To pull in thor commands for generic export/import from parent gem use
 The Spree Products and Images specific loaders aim to simplify mapping your suppliers data into Spree.
 All associations on Product are supported, and multiple associations can be specified in multiple columns or through a DSL, [[embedded syntax|spree embedded syntax]] (delimiters) within a single column. Values can be supplied on a per product basis, for optional values, such as Product Properties. 
 
-## Pre built spreadsheets
-
-Collections of useful data, such as Shipping Zones, can be found in the spree_databank folder.
-
-Please feel free to contribute. Send a pull request.
-
-You can generate blank templates for any model (with db specific columsn removed)  via 
-
-    bundle exec thor datashift:generate:excel -m <model> -r <file>.xls  --remove-rails
-e.g.
-    bundle exec thor datashift:generate:excel -m Spree::Zone -r spree_zone_template.xls  --remove-rails
-
 ## Creating loader data - Excel or CSV
     
 A large number of example Spreadsheets with headers and comments, can be found in the **spec/fixtures** directory - including .xls and csv versions for simple Products or complex Products with multiple/nested Taxons, Variants, Properties etc 
@@ -54,6 +42,8 @@ And with all Associations:
 ```ruby 
 bundle exec thor datashift:generate:excel -m Spree::Product -r spree_product_template.xls -a  --remove-rails
 ```
+
+**Tip : **The --remove-rails will exclude the standard db specific columns like - id, created_at, updated at - from the template.
 
 CSV version also available through ``` datashift:generate:csv ```
 
@@ -80,11 +70,24 @@ Example of loading a file, every SKU will be prepended with ABC_
 
 ### Images
 
-To attach images during Product creation, set paths to the product's image, within an 'Images' column in the products input file. This will be processed normally by datashift:spree:products 
+To attach images during Product creation, set paths to the product's image, within an 'Images' column in the products input file. This will be processed normally by ```datashift:spree:products``` 
 
 Alternatively there are a number of tools to help load or attach images to existing Products. 
 
- images to existing Products in  w
+### Via Excel/CSV - datashift:spree:attach_images
+
+```ruby
+
+Usage:
+  thor datashift:spree:attach_images -i, --input=INPUT
+
+Populate Products with images from Excel/CSV
+You must provide a column containing the Product SKU or Name to attach to.
+In another column called 'attachment' provide the full path to the Image(s)
+```
+
+### Via Filesystem
+
 ```ruby
 Usage:
   thor datashift:spree:images -i, --input=INPUT
@@ -107,15 +110,14 @@ Example :
 
     bundle exec thor  datashift:spree:images -i db/datashift/Megaman/imagebank -s -p ABC_ -d
 
+## Pre built spreadsheets
 
-### datashift:spree:attach_images
+Collections of useful data, such as Shipping Zones, can be found in the spree_databank folder.
 
-```ruby
+Please feel free to contribute. Send a pull request.
 
-Usage:
-  thor datashift:spree:attach_images -i, --input=INPUT
+You can generate blank templates for any model via 
 
-Populate Products with images from Excel/CSV
-Provide column SKU or Name
-Provide column 'attachment' containing full path to image
-```
+    bundle exec thor datashift:generate:excel -m <model> -r <file>.xls  --remove-rails
+e.g.
+    bundle exec thor datashift:generate:excel -m Spree::Zone -r spree_zone_template.xls  --remove-rails
