@@ -1,11 +1,14 @@
 Welcome to the Datashift Spree wiki
 
-See the [datashift parent] (https://github.com/autotelik/datashift/wiki/Spree-facilities) project wiki for full details. This is an extension to datashift providing Spree specific extensions and support
+This is an extension to [datashift gem](https://github.com/autotelik/datashift) providing Spree specific extensions and support
+
+See the parent project [datashift wiki] (https://github.com/autotelik/datashift/wiki)  for more details on generic import/export facilities for all ActiveRecord models. 
 
 To Use :
 
-Add to bundle :
+Add parent and the Spree extension, to bundle :
 
+    gem 'datashift'
     gem 'datashift_spree'
 
 Create or edit a thor file in your Rails project and add following to your ``` .thor ``` file
@@ -15,6 +18,10 @@ require 'datashift_spree'
 DataShift::SpreeHelper::load_commands
 
 ```
+
+To pull in thor commands for generic export/import from parent gem use
+
+    DataShift::load_commands
 
 The Spree Products and Images specific loaders aim to simplify mapping your suppliers data into Spree.
 All associations on Product are supported, and multiple associations can be specified in multiple columns or through a DSL, [[embedded syntax|spree embedded syntax]] (delimiters) within a single column. Values can be supplied on a per product basis, for optional values, such as Product Properties. 
@@ -59,25 +66,25 @@ bundle exec thor list datashift:spree
 
 ### datashift:spree:products
 
-```ruby
-Usage:
-    thor datashift:spree:products -i, --input=INPUT
+Populate Spree Product/Variant data from .xls (Excel) or CSV file. The task will automatically select the right loader depending on the input file type. Above are details of how to generate a suitable template ready for re-importing. Alternatively the spec/fixtures area has many examples.
 
-    Options:
-      -i, --input=INPUT              # The import file (.xls or .csv)
-      -v, [--verbose]                # Verbose logging
-      -c, [--config=CONFIG]          # Configuration file containg defaults or over rides in YAML
-      -s, [--sku-prefix=SKU_PREFIX]  # Prefix to add to each SKU in import file
+For latest options and usage see :
 
-    Populate Spree Product/Variant data from .xls (Excel) or CSV file
-```
+    bundle exec thor help datashift:spree:products
+
 Example of loading a file, every SKU will be prepended with ABC_
 
     bundle exec thor datashift:spree:products -i db/datashift/MegamanFozz20111115_load.csv -s ABC_
 
-Use ',' as Field delimter and " as Text delimiter
+**Tip :** In CSV files, use ',' as Field delimiter and " as Text delimiter
 
-### datashift:spree:images
+### Images
+
+To attach images during Product creation, set paths to the product's image, within an 'Images' column in the products input file. This will be processed normally by datashift:spree:products 
+
+Alternatively there are a number of tools to help load or attach images to existing Products. 
+
+ images to existing Products in  w
 ```ruby
 Usage:
   thor datashift:spree:images -i, --input=INPUT
@@ -107,9 +114,6 @@ Example :
 
 Usage:
   thor datashift:spree:attach_images -i, --input=INPUT
-
-Options:
-  -i, --input=INPUT  # The 2 column import file (.xls or .csv)
 
 Populate Products with images from Excel/CSV
 Provide column SKU or Name
