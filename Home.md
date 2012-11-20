@@ -53,7 +53,7 @@ Task provided to clear out the example Products and associated data, from bootst
 ```ruby 
 bundle exec thor list datashift:spree 
 ```
-[[SPree::Digitals]]
+[[Spree::Digitals]]
 
 ### datashift:spree:products
 
