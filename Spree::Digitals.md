@@ -8,26 +8,31 @@ Each matching file is used to create an instance of the paperclip attachment, gi
     
 The class with the relationship, can be specified via :attach_to_klass
 
-Examples     
-        Owner has_many pdfs and mp3 files as Digitals 
-            :attachment_klass = Digital and :attach_to_klass = Owner
-
-        User has a single Image used as an avatar
-             :attachment_klass = Image and :attach_to_klass = User
+Examples 
     
-    The file name is used to lookup the instance of :attach_to_klass to assign the new attachment to, via :attach_to_find_by_field
+    Owner has_many pdfs and mp3 files as Digitals 
+        :attachment_klass = Digital and :attach_to_klass = Owner
 
-So say we have a file called smithj_avatar.gif, and we want to lookup Users by login
+    User has a single Image used as an avatar
+         :attachment_klass = Image and :attach_to_klass = User
+    
+The file name is used to lookup the instance of :attach_to_klass to assign the new attachment to, via :attach_to_find_by_field
 
-        :attach_to_find_by_field = login => Run a lookup based on find_by_login == 'smithj'
+So say we have a file called smithj_avatar.gif, and we want to lookup Users by login 
+    :attach_to_find_by_field = login
 
-Once instance of :attach_to_klass found, the new attachment is assigned.
+So internally the lookup will try 
+     
+    User.find_by_login 'smithj'
 
-The attribute to assign new attachment to is given by :attach_to_field    
+Once an instance of the ```:attach_to_klass``` found, the new attachment can be assigned to it.
+
+The method, or attribute to assign the new attachment to, is given by ```:attach_to_field```    
 
 Examples
-        :attach_to_field => digitals  : Owner.digitals = attachment(Digital)
-        :attach_to_field => avatar    : User.avatar = attachment(Image)
+    :attach_to_field => digitals  : Owner.digitals = attachment(Digital)
+
+    :attach_to_field => avatar    : User.avatar = attachment(Image)
 
 Applying this to Spree and loading Spree::Digitals we get
 
@@ -37,8 +42,8 @@ In this example, our  glob selects only zip files to process (with -g)
 
 Our attachment class -i.e the paperclip object type is Spree::Digital
 
-The owning or attach_to class is a Spree Variant, and if a matching Variant found we attach the SpreeDigtal to it via it 'digitals' association i.e we populate Variant.digitals with SpreeDigals
+The owning or attach_to class is a Spree Variant, which we try to find based on the sku i.e filename must contain the sku somewhere within it.
 
+If a Variant found with a matching SKU, we attach the SpreeDigtal to it via it 'digitals' association i.e we populate Variant.digitals with SpreeDigals
 
-    
-    cmd_line << "-d" if(commit == false || commit != 'true')
+To test the bulk upload out, without actually changing the database, you can run the ```-d``` option to perform a dummy run - any changes are rolled back at the end.
