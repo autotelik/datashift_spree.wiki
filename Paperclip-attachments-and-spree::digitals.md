@@ -1,4 +1,4 @@
-## Paperclip Attachments with Spree::Digital
+## Bulk Upload Paperclip Attachments
 
 Create paperclip attachments and attach to a Model from files in a directory.
 
