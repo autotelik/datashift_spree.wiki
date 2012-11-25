@@ -68,6 +68,16 @@ Example of loading a file, every SKU will be prepended with ABC_
 
 **Tip :** In CSV files, use ',' as Field delimiter and " as Text delimiter
 
+Variant's can be created with multiple OptionTypes
+
+You can combine OptionTypes into single Variants using ;
+
+    colour:blue;size:small | colour:red;size:medium | colour:green;size:small => Creates 3 Variants with 2 OptionTypes each
+
+And very terse, share a single option value with multiple values of another OptionType
+
+    colour: red, green, blue, orange; size: small  => Creates 4 Variants, all with size small but individual colours
+
 ### Images
 
 To attach images during Product creation, set paths to the product's image, within an 'Images' column in the products input file. This will be processed normally by ```datashift:spree:products``` 
