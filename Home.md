@@ -18,7 +18,6 @@ Create or edit a thor file in your Rails project and add following to your ``` .
 ```ruby
 require 'datashift_spree'
 DataShift::SpreeHelper::load_commands
-
 ```
 
 To pull in thor commands for generic export/import from parent gem use
@@ -42,7 +41,7 @@ And with all Associations:
 bundle exec thor datashift:generate:excel -m Spree::Product -r spree_product_template.xls -a  --remove-rails
 ```
 
-<span style="color: green">**Tip:**</span> The --remove-rails will exclude the standard db specific columns like - id, created_at, updated at - from the template.
+**Tip:** The --remove-rails will exclude the standard db specific columns like - id, created_at, updated at - from the template.
 
 CSV version also available through ``` datashift:generate:csv ```
 
@@ -72,7 +71,7 @@ Example of loading a file, every SKU will be prepended with ABC_
 
     bundle exec thor datashift:spree:products -i db/datashift/MegamanFozz20111115_load.csv -s ABC_
 
-<span style="color: green">**Tip:**</span> Multiple instances of a has_many association can be created via either multiple columns named after the association, or within a single column, by separating each instance with ```|```
+**Tip:** Multiple instances of a has_many association can be created via either multiple columns named after the association, or within a single column, by separating each instance with ```|```
 
 #### Taxons
 
