@@ -50,12 +50,12 @@ CSV version also available through ``` datashift:generate:csv ```
 To get the latest listing of all Tasks provided by datashift, or datashift spree use 
 ```ruby 
 bundle exec thor list datashift
-bundle exec thor list datashift:spree 
+bundle exec thor list datashift_spree 
 ```
 The heavyweight tasks include :
 ### [[Paperclip Attachments and Spree::Digitals]]
 
-### thor datashift:spree:products
+### thor datashift_spree:products
 
 Populate Spree Product/Variant data from .xls or CSV file.
 
@@ -65,11 +65,11 @@ This task will automatically select the right loader depending on the input file
 
 For latest options and usage see :
 
-    bundle exec thor help datashift:spree:products
+    bundle exec thor help datashift_spree:products
 
 Example of loading a file, every SKU will be prepended with ABC_
 
-    bundle exec thor datashift:spree:products -i db/datashift/MegamanFozz20111115_load.csv -s ABC_
+    bundle exec thor datashift_spree:products -i db/datashift/MegamanFozz20111115_load.csv -s ABC_
 
 **Tip:** Multiple instances of a has_many association can be created via either multiple columns named after the association, or within a single column, by separating each instance with ```|```
 
@@ -99,11 +99,11 @@ And very terse, share a single option value with multiple values of another Opti
 
 There are a number of facilitates for attaching images to Products.
 
-Firstly, during Product creation via task ```datashift:spree:products```, an 'Images' column is supported, in the products input file, either CSV or .xls. The column should contain either a filesystem path to the image, or a full URL. When specifying an URL the image will be downloaded from the supplied URI, saved to a temp file and then attached as normal to the Product  
+Firstly, during Product creation via task ```datashift_spree:products```, an 'Images' column is supported, in the products input file, either CSV or .xls. The column should contain either a filesystem path to the image, or a full URL. When specifying an URL the image will be downloaded from the supplied URI, saved to a temp file and then attached as normal to the Product  
 
 Alternatively there are a number of tools to help load or attach new or multiple images to **existing **Products. 
 
-### Via Excel/CSV - datashift:spree:attach_images
+### Via Excel/CSV - datashift_spree:attach_images
 
 ```ruby
 
