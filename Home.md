@@ -58,7 +58,11 @@ The heavyweight tasks include :
 
 ### thor datashift:spree:products
 
-Populate Spree Product/Variant data from .xls (Excel) or CSV file. The task will automatically select the right loader depending on the input file type. Above are details of how to generate a suitable template ready for re-importing. Alternatively the spec/fixtures area has many examples.
+Populate Spree Product/Variant data from .xls or CSV file.
+
+**Tip :** In CSV files, use ',' as Field delimiter and " as Text delimiter
+
+This task will automatically select the right loader depending on the input file type. Above are details of how to generate a suitable template ready for re-importing. Alternatively the spec/fixtures area has many examples.
 
 For latest options and usage see :
 
@@ -68,7 +72,7 @@ Example of loading a file, every SKU will be prepended with ABC_
 
     bundle exec thor datashift:spree:products -i db/datashift/MegamanFozz20111115_load.csv -s ABC_
 
-**Tip :** In CSV files, use ',' as Field delimiter and " as Text delimiter
+**Tip :** Multiple instances of a has_many association can be created via either multiple columns named after the association, or within a single column, by separating each instance with ```|```
 
 #### Taxons
 
