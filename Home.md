@@ -70,11 +70,23 @@ Example of loading a file, every SKU will be prepended with ABC_
 
 **Tip :** In CSV files, use ',' as Field delimiter and " as Text delimiter
 
-Variant's can be created with multiple OptionTypes
+#### Taxons
 
-You can combine OptionTypes into single Variants using ```;```
+By specifying a **Taxons **column, you dynamically create Taxons, assign them to a Product, and even create the nested tree structure by using ```>```
 
-    colour:blue;size:small | colour:red;size:medium | colour:green;size:small => Creates 3 Variants with 2 OptionTypes each
+For example, to create 3 Taxons, where  Paintings is parent to Nature, and Nature parent to Landscape
+
+    Paintings>Nature>Landscape
+
+#### Variants 
+
+By specifying a **Variants  **or **OptionTypes **column, you dynamically create Variants, either simple one option Variants or combined into fairly complex arrangement of multiple Options
+
+You can combine multiple OptionTypes into single Variants using ```;```
+
+    colour:blue;size:small | colour:red;size:medium | colour:green;size:small 
+
+Creates 3 Variants with 2 OptionTypes each
 
 And very terse, share a single option value with multiple values of another OptionType
 
