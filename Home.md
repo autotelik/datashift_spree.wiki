@@ -42,7 +42,7 @@ And with all Associations:
 bundle exec thor datashift:generate:excel -m Spree::Product -r spree_product_template.xls -a  --remove-rails
 ```
 
-**Tip : **The --remove-rails will exclude the standard db specific columns like - id, created_at, updated at - from the template.
+<span style="color: green">**Tip:**</span> The --remove-rails will exclude the standard db specific columns like - id, created_at, updated at - from the template.
 
 CSV version also available through ``` datashift:generate:csv ```
 
@@ -60,7 +60,7 @@ The heavyweight tasks include :
 
 Populate Spree Product/Variant data from .xls or CSV file.
 
-**Tip :** In CSV files, use ',' as Field delimiter and " as Text delimiter
+<span style="color: green">**Tip:**</span> In CSV files, use ',' as Field delimiter and " as Text delimiter
 
 This task will automatically select the right loader depending on the input file type. Above are details of how to generate a suitable template ready for re-importing. Alternatively the spec/fixtures area has many examples.
 
@@ -72,7 +72,7 @@ Example of loading a file, every SKU will be prepended with ABC_
 
     bundle exec thor datashift:spree:products -i db/datashift/MegamanFozz20111115_load.csv -s ABC_
 
-**Tip :** Multiple instances of a has_many association can be created via either multiple columns named after the association, or within a single column, by separating each instance with ```|```
+<span style="color: green">**Tip:**</span> Multiple instances of a has_many association can be created via either multiple columns named after the association, or within a single column, by separating each instance with ```|```
 
 #### Taxons
 
