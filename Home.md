@@ -81,6 +81,10 @@ For example, to create 3 Taxons, where  Paintings is parent to Nature, and Natur
 
     Paintings>Nature>Landscape
 
+You can of course also combine them with```|``` .. so to create 2 Taxon Trees and assign the Product to them, your Taxon column would look like
+
+    Paintings>Nature>Landscape | Medium>Oils
+
 #### Variants 
 
 By specifying a **Variants  **or **OptionTypes **column, you dynamically create Variants, either simple one option Variants or combined into fairly complex arrangement of multiple Options
@@ -89,7 +93,7 @@ You can combine multiple OptionTypes into single Variants using ```;```
 
     colour:blue;size:small | colour:red;size:medium | colour:green;size:small 
 
-Creates 3 Variants with 2 OptionTypes each
+Creates 3 Variants with 2 OptionTypes each i.e Blue&Small, or Medium&Red and Small&Green
 
 And very terse, share a single option value with multiple values of another OptionType
 
