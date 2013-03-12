@@ -7,12 +7,14 @@ The paperclip attachment cli is :
 thor datashift:paperclip:attach
 ```
 Documentation on this task and all parameters [[is here|https://github.com/autotelik/datashift/wiki/Import-paperclip-facilities]] but the key fields specify the class names of the attachment and the class to attach to.
+
 ```ruby 
---attachment-klass - Ruby Class name of the Attachment e.g Image, Icon, Digital
---attach-to-klas - A class that has a relationship with the attachment (has_many, has_one, belongs_to)
---attach-to-field - Attachment belongs to field e.g Product.image, Blog.digital
---attach-to-find-by-field - The field to use to find the :attach_to_klass record
+--attachment-klass # Ruby Class name of the Attachment e.g Image, Icon, Digital
+--attach-to-klas   # Ruby Class that has a relationship with the attachment (has_many, has_one, belongs_to)
+--attach-to-field  # Attachment belongs to field e.g Product.image, Blog.digital
+--attach-to-find-by-field  # The field to use to find the :attach_to_klass record
 ```
+
 Applying these parameter requirements to Spree and Spree::Digitals we get
 
     datashift:paperclip:attach -a Spree::Digital -k Spree::Variant -f digitals --attach-to-find-by-field sku
