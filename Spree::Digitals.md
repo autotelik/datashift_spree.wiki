@@ -1,27 +1,25 @@
 ## Paperclip Attachments with Spree::Digital
 
+Spree Digitals is an extension enabling the storage against a Product of digital assets, which can usually be instantly downloaded by customers upon purchase, for example mp3s, images, apps etc.
 
-So say we have a file called smithj_avatar.gif, and we want to lookup Users by login 
-    :attach_to_find_by_field = login
+The paperclip attachment cli is :
+```ruby 
+thor datashift:paperclip:attach
+```
+Documentation on this task and all parameters [[is here|https://github.com/autotelik/datashift/wiki/Import-paperclip-facilities]] but the key fields specify the class names of the attachment and the class to attach to.
+```ruby 
+--attachment-klass - Ruby Class name of the Attachment e.g Image, Icon, Digital
+--attach-to-klas - A class that has a relationship with the attachment (has_many, has_one, belongs_to)
+--attach-to-field - Attachment belongs to field e.g Product.image, Blog.digital
+--attach-to-find-by-field - The field to use to find the :attach_to_klass record
+```
+Applying these parameter requirements to Spree and Spree::Digitals we get
 
-So internally the lookup will try 
-     
-    User.find_by_login 'smithj'
-
-Once an instance of the ```:attach_to_klass``` found, the new attachment can be assigned to it.
-
-The method, or attribute to assign the new attachment to, is given by ```:attach_to_field```    
-
-Examples
-    :attach_to_field => digitals  : Owner.digitals = attachment(Digital)
-
-    :attach_to_field => avatar    : User.avatar = attachment(Image)
-
-Applying this to Spree and loading Spree::Digitals we get
-
-    datashift:paperclip:attach -g *.zip --input /some/path -a Spree::Digital -k Spree::Variant -f digitals -l sku
+    datashift:paperclip:attach -a Spree::Digital -k Spree::Variant -f digitals --attach-to-find-by-field sku
 
 In this example, our  glob selects only zip files to process (with -g)
+
+    datashift:paperclip:attach -g *.zip --input /some/path -a Spree::Digital -k Spree::Variant -f digitals -l sku
 
 Our attachment class -i.e the paperclip object type is Spree::Digital
 
