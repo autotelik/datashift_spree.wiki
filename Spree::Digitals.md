@@ -33,9 +33,9 @@ There are options available to aid this, such as --split-file-name-on which you 
   
 e.g  Given filename "upload_001myvar_2013.pdf" and SKU 001_myvar use --split-file-name-on "_"
 
---case-sensitiv will use a case sensitive where clause to find :attach_to_klass
+```--case-sensitive``` will use a case sensitive where clause to find :attach_to_klass
 
---use-like will force a loose lookup, i.e the where clause would be  ```x LIKE 'string%'``` instead of ```x = 'string'` 
+```--use-like``` will force a loose lookup, i.e the where clause would be  ```x LIKE 'string%'``` instead of ```x = 'string'` 
 
 If a Variant found with a matching SKU, we attach the SpreeDigtal to it's 'digitals' association i.e we populate
     
