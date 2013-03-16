@@ -37,7 +37,8 @@ e.g  Given filename "upload_001myvar_2013.pdf" and SKU 001_myvar use --split-fil
 
 --use-like will force a loose lookup, i.e the where clause would be  ```x LIKE 'string%'``` instead of ```x = 'string'` 
 
-If a Variant found with a matching SKU, we attach the SpreeDigtal to it's 'digitals' association i.e we populate Variant.digitals << "upload_001myvar_2013.pdf"
+If a Variant found with a matching SKU, we attach the SpreeDigtal to it's 'digitals' association i.e we populate
+    Variant.digitals << "upload_001myvar_2013.pdf"
 
 ### Dummy Run
 
