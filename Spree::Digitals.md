@@ -25,8 +25,20 @@ In this example, our  glob selects only zip files to process (with -g)
 
 Our attachment class -i.e the paperclip object type is Spree::Digital
 
+### Find the right Variant
+
 The owning or attach_to class is a Spree Variant, which we try to find based on the sku i.e filename must contain the sku somewhere within it.
 
-If a Variant found with a matching SKU, we attach the SpreeDigtal to it via it 'digitals' association i.e we populate Variant.digitals with SpreeDigals
+There are options available to aid this, such as --split-file-name-on which you can use to set the delimiter to progressively split the filename up, as we scan for the search term
+  
+e.g  Given filename "upload_001myvar_2013.pdf" and SKU 001_myvar use --split-file-name-on "_"
+
+--case-sensitiv will use a case sensitive where clause to find :attach_to_klass
+
+--use-like will force a loose lookup, i.e the where clause would be  ```x LIKE 'string%'``` instead of ```x = 'string'` 
+
+If a Variant found with a matching SKU, we attach the SpreeDigtal to it's 'digitals' association i.e we populate Variant.digitals << "upload_001myvar_2013.pdf"
+
+### Dummy Run
 
 To test the bulk upload out, without actually changing the database, you can run the ```-d``` option to perform a dummy run - any changes are rolled back at the end.
