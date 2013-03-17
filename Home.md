@@ -1,7 +1,11 @@
 Welcome to the Datashift Spree wiki
 
+## TOC
+
 * _[[Spree Import Export Tips]]_
 * _[[Spree::Digitals]]_
+
+## Introduction
 
 This is an extension to [datashift gem](https://github.com/autotelik/datashift) providing Spree specific extensions and support
 
@@ -9,7 +13,7 @@ The Spree Products and Images specific loaders aim to simplify mapping your supp
 
 See the parent project [datashift wiki] (https://github.com/autotelik/datashift/wiki)  for more details on generic import/export facilities for all ActiveRecord models. 
 
-To Use :
+## Installation
 
 Add parent and the Spree extension, to bundle :
 
