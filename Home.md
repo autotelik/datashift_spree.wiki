@@ -1,7 +1,7 @@
 Welcome to the Datashift Spree wiki
 
-_[[Spree Import Export Tips]]_
-_[[Spree::Digitals]]_
+* _[[Spree Import Export Tips]]_
+* _[[Spree::Digitals]]_
 
 This is an extension to [datashift gem](https://github.com/autotelik/datashift) providing Spree specific extensions and support
 
