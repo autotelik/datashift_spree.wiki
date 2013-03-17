@@ -60,7 +60,6 @@ bundle exec thor list datashift
 bundle exec thor list datashift_spree 
 ```
 The heavyweight tasks include :
-### [[Paperclip Attachments and Spree::Digitals]]
 
 ### thor datashift_spree:products
 
