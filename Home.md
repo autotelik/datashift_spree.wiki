@@ -1,5 +1,8 @@
 Welcome to the Datashift Spree wiki
 
+_[[Spree Import Export Tips]]_
+_[[Spree::Digitals]]_
+
 This is an extension to [datashift gem](https://github.com/autotelik/datashift) providing Spree specific extensions and support
 
 The Spree Products and Images specific loaders aim to simplify mapping your suppliers data into Spree. All associations on Product are supported, and multiple associations can be specified in multiple columns or through a DSL (embedded syntax/delimiters) within a single column. Values can be supplied on a per product basis, for optional values, such as Product Properties. 
