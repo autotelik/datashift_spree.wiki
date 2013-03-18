@@ -113,7 +113,8 @@ N.B These columns should come AFTER the Variant creation columns, as the Variant
 
 Example
 
-**variant_price	                variant_sku**
+    variant_price	                 variant_sku
+
 ```
 171.56|260.44|171.56|260.44	TARR.SFOP424EW0|TARR.SFOP424EW3|TARR.SFOP414EW0|TARR.SFOP414EW3     
 119.33|208.23	                MOLE.SFOP140EA0|MOLE.SFOP140EA3
