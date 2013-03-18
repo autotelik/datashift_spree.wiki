@@ -1,5 +1,4 @@
-
-# Spree Product Assembly
+## Spree Product Assembly
 
 https://github.com/spree/spree-product-assembly
 
