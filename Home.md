@@ -127,7 +127,7 @@ Example
 54.89|109.78|69.24	        CHET.SFOP128EW3|CHET.SFOP140EW0|CHET.SFOP140EW3
 42.22	                        LOST.REDL218EW0
 ```
-### Images
+### [[Images]]
 
 There are a number of facilitates for attaching images to Products.
 
