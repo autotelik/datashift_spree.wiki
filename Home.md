@@ -105,11 +105,16 @@ And very terse, share a single option value with multiple values of another Opti
 
     colour: red, green, blue, orange; size: small  => Creates 4 Variants, all with size small but individual colours
 
-To assign different SKUs or Prices to each variant, datashift supports two special columns, variant_price	and variant_sku
+**Variant Prices/SKUs**
 
-These should contain a pipe '|' delimited list of proces or SKUs to assign, to each Variant cerated amd shoudl therefor contain exactly the  same number of entie as Varinats created.
+To assign different SKUs or Prices to each variant, datashift supports two special columns
 
-N.B These columns should come AFTER the Variant creation columns, as the Variants must exists at the time these columns are processed.
+    variant_price
+    variant_sku
+
+These should contain pipe '|' delimited lists of the prices, or SKUs, to assign, to each Variant available, and should therefor **contain exactly the same number of entries as Variants availabke**.
+
+**N.B** These columns should come AFTER the Variant creation columns, as the Variants must exists at the time these columns are processed.
 
 Example
 
