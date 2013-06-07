@@ -1,17 +1,15 @@
 Welcome to the Datashift Spree wiki
 
-## TOC
-
-* _[[Spree Import Export Tips]]_
-* _[[Spree::Digitals]]_
-
-## Introduction
-
-This is an extension to [datashift gem](https://github.com/autotelik/datashift) providing Spree specific extensions and support
+This is an extension to [datashift gem](https://github.com/autotelik/datashift) providing **Spree **specific extensions and support
 
 The Spree Products and Images specific loaders aim to simplify mapping your suppliers data into Spree. All associations on Product are supported, and multiple associations can be specified in multiple columns or through a DSL (embedded syntax/delimiters) within a single column. Values can be supplied on a per product basis, for optional values, such as Product Properties. 
 
 See the parent project [datashift wiki] (https://github.com/autotelik/datashift/wiki)  for more details on generic import/export facilities for all ActiveRecord models. 
+
+## TOC
+
+* _[[Spree Import Export Tips]]_
+* _[[Spree::Digitals]]_
 
 ## Installation
 
@@ -38,6 +36,8 @@ A large number of example Spreadsheets with headers and comments, can be found i
 Excel versions contain column headings with **Comments ** with full descriptions and instructions on supported syntax for each column. Exactly the same syntax is supported in CSV versions.
 
 To generate a new Product template simply use appropriate generation task :
+
+**N.B - SOME REQUIRED FIELDS SUCH AS PRICE and SKU ARE DELEGATED TO VARIANT - CURRENTLY LOOKING AT SOLUTION TO AUTO INCLUDE THESE BUT FOR NOW SO YOU MAY NEED TO ADD THESE MANUALLY TO YOUR IMPORT COLUMNS**
 
 ```ruby 
 bundle exec thor datashift:generate:excel -m Spree::Product -r spree_product_template.xls  --remove-rails
