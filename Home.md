@@ -33,11 +33,13 @@ To pull in thor commands for generic export/import from parent gem use
     
 A large number of example Spreadsheets with headers and comments, can be found in the **spec/fixtures** directory - including .xls and csv versions for simple Products or complex Products with multiple/nested Taxons, Variants, Properties etc 
 
-Excel versions contain column headings with **Comments ** with full descriptions and instructions on supported syntax for each column. Exactly the same syntax is supported in CSV versions.
+Excel versions contain column headings with **Comments ** with full descriptions and instructions on supported syntax for each column. 
 
-To generate a new Product template simply use appropriate generation task :
+The DSL syntax is supported in both Excel and CSV versions.
 
-**N.B - SOME REQUIRED FIELDS SUCH AS PRICE and SKU ARE DELEGATED TO VARIANT - CURRENTLY LOOKING AT SOLUTION TO AUTO INCLUDE THESE BUT FOR NOW SO YOU MAY NEED TO ADD THESE MANUALLY TO YOUR IMPORT COLUMNS**
+### Templates 
+
+There are tasks available to generate *template* spreadsheets, containing no data but all the column headers required to load a Product:
 
 ```ruby 
 bundle exec thor datashift:generate:excel -m Spree::Product -r spree_product_template.xls  --remove-rails
@@ -47,6 +49,8 @@ And with all Associations:
 ```ruby 
 bundle exec thor datashift:generate:excel -m Spree::Product -r spree_product_template.xls -a  --remove-rails
 ```
+
+**N.B - SOME REQUIRED FIELDS SUCH AS PRICE and SKU ARE DELEGATED TO VARIANT - CURRENTLY LOOKING AT SOLUTION TO AUTO INCLUDE THESE BUT FOR NOW SO YOU MAY NEED TO ADD THESE MANUALLY TO YOUR IMPORT COLUMNS**
 
 **Tip:** The --remove-rails will exclude the standard db specific columns like - id, created_at, updated at - from the template.
 
