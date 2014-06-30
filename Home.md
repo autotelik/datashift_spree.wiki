@@ -50,7 +50,7 @@ And with all Associations:
 bundle exec thor datashift:generate:excel -m Spree::Product -r spree_product_template.xls -a  --remove-rails
 ```
 
-**N.B - SOME REQUIRED FIELDS SUCH AS PRICE and SKU ARE DELEGATED TO VARIANT - CURRENTLY LOOKING AT SOLUTION TO AUTO INCLUDE THESE BUT FOR NOW SO YOU MAY NEED TO ADD THESE MANUALLY TO YOUR IMPORT COLUMNS**
+**N.B:** Some required fields such as price and SKU are DELEGATED TO VARIANT - currently seeking a solution to auto include these but FOR NOW SO YOU MAY NEED TO ADD THESE MANUALLY TO YOUR IMPORT COLUMNS**
 
 **Tip:** The --remove-rails will exclude the standard db specific columns like - id, created_at, updated at - from the template.
 
