@@ -77,9 +77,12 @@ For latest options and usage see :
 
     bundle exec thor help datashift_spree:products
 
-Example of loading a file, every SKU will be prepended with ABC_
 
-    bundle exec thor datashift_spree:products -i db/datashift/MegamanFozz20111115_load.csv -s ABC_
+## Loader Configuration
+
+
+## Creating Association data - Excel or CSV
+
 
 **Tip:** Multiple instances of a has_many association can be created via either multiple columns named after the association, or within a single column, by separating each instance with ```|```
 
