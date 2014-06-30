@@ -2,7 +2,7 @@ Welcome to the Datashift Spree wiki
 
 This is an extension to [datashift gem](https://github.com/autotelik/datashift) providing **Spree **specific extensions and support
 
-The Spree Products and Images specific loaders aim to simplify mapping your suppliers data into Spree. All associations on Product are supported, and multiple associations can be specified in multiple columns or through a DSL (embedded syntax/delimiters) within a single column. Values can be supplied on a per product basis, for optional values, such as Product Properties. 
+The Spree Products and Images specific loaders aim to simplify mapping your suppliers data into Spree. All associations on Product are supported, and multiple associations can be specified in multiple columns or through a DSL (embedded syntax/delimiters) within a single column. In cases where the association can take optional values, such as Product Properties, the optional values can be supplied on a per product basis.
 
 See the parent project [datashift wiki] (https://github.com/autotelik/datashift/wiki)  for more details on generic import/export facilities for all ActiveRecord models. 
 
