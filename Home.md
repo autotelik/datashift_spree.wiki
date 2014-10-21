@@ -137,3 +137,7 @@ You can generate blank templates for any model via
     bundle exec thor datashift:generate:excel -m <model> -r <file>.xls  --remove-rails
 e.g.
     bundle exec thor datashift:generate:excel -m Spree::Zone -r spree_zone_template.xls  --remove-rails
+
+
+
+bundle exec thor datashift_spree:data_bank:uk_shipping:royal_mail --calc Spree::Calculator::FlatInRange --commit
