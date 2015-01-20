@@ -36,27 +36,6 @@ Excel versions contain column headings with **Comments ** with full descriptions
 
 The DSL syntax is supported in both Excel and CSV versions.
 
-## Configuring the Loader
-
-You can set default values or automate over-riding specific fields via YAML config
-
-Generally loader tasks will take a --config parameter, with associated YAML file
-
-The YAML Format to use is as follows
-
-```ruby
-# ActiveRecordModel
-#   :datashift_defaults
-#       key: value
-#
-Spree::Product: 
-  datashift_defaults: 
-   available_on: Time.now.to_s(:db)
-   cost_price: 1.0 
-   meta_description: 'super duper meta desc.'
-   meta_keywords: 'techno dubstep d&b'
-
-```
 ### Templates 
 
 There are tasks available to generate *template* spreadsheets, containing no data but all the column headers required to load a Product:
