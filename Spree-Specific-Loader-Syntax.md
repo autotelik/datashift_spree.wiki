@@ -77,3 +77,32 @@ Example - No values :
 
 Example - Display  values :
     manufacturer:somebody else plc|standard:ISOBlah21
+
+
+**Tip:** Multiple instances of a has_many association can be created via either multiple columns named after the association, or within a single column, by separating each instance with ```|```
+
+#### Taxons
+
+By specifying a **Taxons **column, you dynamically create Taxons, assign them to a Product, and even create the nested tree structure by using ```>```
+
+For example, to create 3 Taxons, where  Paintings is parent to Nature, and Nature parent to Landscape
+
+    Paintings>Nature>Landscape
+
+You can of course also combine them with```|``` .. so to create 2 Taxon Trees and assign the Product to them, your Taxon column would look like
+
+    Paintings>Nature>Landscape | Medium>Oils
+
+#### Variants 
+
+By specifying a **Variants  **or **OptionTypes **column, you dynamically create Variants, either simple one option Variants or combined into fairly complex arrangement of multiple Options
+
+You can combine multiple OptionTypes into single Variants using ```;```
+
+    colour:blue;size:small | colour:red;size:medium | colour:green;size:small 
+
+Creates 3 Variants with 2 OptionTypes each i.e Blue&Small, or Medium&Red and Small&Green
+
+And very terse, share a single option value with multiple values of another OptionType
+
+    colour: red, green, blue, orange; size: small  => Creates 4 Variants, all with size small but individual colours
