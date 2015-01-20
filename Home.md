@@ -76,11 +76,6 @@ For latest options and usage see :
 
     bundle exec thor help datashift_spree:products
 
-
-## Loader Configuration
-
-
-
 ### [[Images]]
 
 There are a number of facilitates for attaching images to Products.
