@@ -4,9 +4,11 @@ The Spree extra syntactic sugar, enables definition of nested Taxon trees, Optio
 
 ### OptionTypes & Variants
 
-To define a Variant first at least one '**Option Types**' must be associated with the Product.
+To define a Variant first at least one '**Option Type**' must be associated with the Product, 
+example types would be "Size" or 'Colour' or 'Pack size'
 
 A Variant is then defined by creating an **OptionValue** for that OptionType.
+example values for type "Size" would be 'small', 'medium', 'large'
 
 So for the loader, 'Option Types' columns can contain the OptionType to associate with the Product, **plus** a selection of appropriate OptionValues to go with that Type. 
 
