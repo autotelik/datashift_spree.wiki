@@ -1,6 +1,6 @@
 ## Paperclip Attachments with Spree::Digital
 
-[[Spree Digitals|https://github.com/halo/spree_digital]] is an extension enabling the storage of digital assets against a Product. These can usually be downloaded instantly by customers, upon purchase, so for example covers mp3s, images, vidoe, documents, apps etc.
+[[Spree Digitals|https://github.com/halo/spree_digital]] is an extension enabling the storage of digital assets against a Product. These can usually be downloaded instantly by customers, upon purchase, so for example covers mp3s, images, videos, documents, apps etc.
 
 The datashift cli covering bulk upload of paperclip attachments is :
 ```ruby 
