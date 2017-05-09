@@ -7,7 +7,7 @@ To assign different SKUs or Prices to each variant, datashift supports two speci
     variant_price
     variant_sku
 
-These should contain pipe '|' delimited lists of the prices, or SKUs, to assign, to each Variant available, and should therefor **contain exactly the same number of entries as Variants availabke**.
+These should contain pipe '|' delimited lists of the prices, or SKUs, to assign, to each Variant available, and should therefor **contain exactly the same number of entries as Variants available**.
 
 **N.B** These columns should come AFTER the Variant creation columns, as the Variants must exists at the time these columns are processed.
 
