@@ -4,65 +4,12 @@ This is an extension to [datashift gem](https://github.com/autotelik/datashift) 
 
 The Spree Products and Images specific loaders aim to simplify mapping your suppliers data into Spree. All associations on Product are supported, and multiple associations can be specified in multiple columns or through a DSL (embedded syntax/delimiters) within a single column. In cases where the association can take optional values, such as Product Properties, the optional values can be supplied on a per product basis.
 
-See the parent project [datashift wiki] (https://github.com/autotelik/datashift/wiki)  for more details on generic import/export facilities for all ActiveRecord models. 
-
 ## TOC
 
 * _[[Spree Import Export Tips]]_
 * _[[Spree::Digitals]]_
 
-## Installation
-
-Add parent and the Spree extension, to bundle :
-
-    gem 'datashift'
-    gem 'datashift_spree'
-
-Create or edit a thor file in your Rails project and add following to your ``` .thor ``` file
-
-```ruby
-require 'datashift_spree'
-DataShift::SpreeHelper::load_commands
-```
-To pull in thor commands for generic export/import from parent gem use
-
-    DataShift::load_commands
-
-## Creating loader data - Excel or CSV
-    
-A large number of example Spreadsheets with headers and comments, can be found in the **spec/fixtures** directory - including .xls and csv versions for simple Products or complex Products with multiple/nested Taxons, Variants, Properties etc 
-
-Excel versions contain column headings with **Comments ** with full descriptions and instructions on supported syntax for each column. 
-
-The DSL syntax is supported in both Excel and CSV versions.
-
-### Templates 
-
-There are tasks available to generate *template* spreadsheets, containing no data but all the column headers required to load a Product:
-
-```ruby 
-bundle exec thor datashift:generate:excel -m Spree::Product -r spree_product_template.xls  --remove-rails
-```
-And with all Associations: 
-
-```ruby 
-bundle exec thor datashift:generate:excel -m Spree::Product -r spree_product_template.xls -a  --remove-rails
-```
-
-**N.B:** Some required fields such as price and SKU are DELEGATED TO VARIANT - currently seeking a solution to auto include these but FOR NOW SO YOU MAY NEED TO ADD THESE MANUALLY TO YOUR IMPORT COLUMNS**
-
-**Tip:** The --remove-rails will exclude the standard db specific columns like - id, created_at, updated at - from the template.
-
-CSV version also available through ``` datashift:generate:csv ```
-
 ###  Command Line Tasks
-
-To get the latest listing of all Tasks provided by datashift, or datashift spree use 
-```ruby 
-bundle exec thor list datashift
-bundle exec thor list datashift_spree 
-```
-The heavyweight tasks include :
 
 ### thor datashift_spree:products
 
